@@ -1,0 +1,7 @@
+{
+  "importMap": "./import_map.json",
+  "nodeModulesDir": "auto",
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.ns"]
+  }
+}

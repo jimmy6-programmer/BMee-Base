@@ -1,0 +1,73 @@
+# -----------------------------------------------------------------------------
+# Supabase CLI Configuration
+# Project: Beloli
+# -----------------------------------------------------------------------------
+
+project_id = "gyvrgmpwaebbbcmvvhix"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = [
+  "com.example.beloli://reset-password"
+]
+jwt_expiry = 3600
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+
+# -----------------------------------------------------------------------------
+# Edge Functions
+# -----------------------------------------------------------------------------
+
+[functions.pawapay-initiate-payment]
+verify_jwt = true
+
+[functions.pawapay-callback]
+verify_jwt = false
+
+[functions.pawapay-payment-status]
+verify_jwt = true
+
+[functions.pawapay-reconcile-pending]
+verify_jwt = false
+
+[functions.pawapay-refund]
+verify_jwt = true
+
+[functions.pawapay-configuration]
+verify_jwt = true
+
+[functions.send-push-notification]
+verify_jwt = true
+
+[functions.register-device-token]
+verify_jwt = true
+
+[functions.revoke-device-token]
+verify_jwt = true
+
+[functions.retry-failed-deliveries]
+verify_jwt = false
+
+[functions.cleanup-expired-tokens]
+verify_jwt = false

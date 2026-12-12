@@ -1,0 +1,25 @@
+{
+  "name": "project-root",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "build": "npm-run-all build:*",
+    "lint": "npm-run-all lint:*",
+    "test": "npm-run-all test:*"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "vite": "^7.3.7"
+  },
+  "dependencies": {
+    "pg": "^8.21.0"
+  }
+}

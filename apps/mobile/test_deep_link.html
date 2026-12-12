@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test BELOLI Deep Link</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .link { background: #3B82F6; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; }
+        .instructions { background: #f0f0f0; padding: 15px; border-radius: 8px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h2>🔗 BELOLI Deep Link Tester</h2>
+
+    <div class="instructions">
+        <h3>📋 Instructions:</h3>
+        <ol>
+            <li>Request password reset in the BELOLI app</li>
+            <li>Check your email for the reset link</li>
+            <li>Copy the link from email (it will look like a Supabase URL)</li>
+            <li>Extract the tokens from the URL parameters</li>
+            <li>Replace the "YOUR_TOKEN" placeholders below</li>
+            <li>Click the test link to open the app</li>
+        </ol>
+    </div>
+
+    <h3>🔍 How to Extract Tokens from Email:</h3>
+    <p>The email link looks like: <code>https://gyvrgmpwaebbbcmvvhix.supabase.co/auth/v1/verify?token=ACCESS_TOKEN_HERE&type=recovery</code></p>
+
+    <p><strong>The tokens are in the URL after the # symbol or as query parameters.</strong></p>
+
+    <h3>🧪 Test Links (Replace YOUR_TOKEN placeholders):</h3>
+
+    <p><strong>Basic test (no tokens):</strong></p>
+    <a href="com.bme.beloli://reset-password" class="link">Test Basic Deep Link</a>
+
+    <p><strong>Full test with tokens (replace YOUR_TOKEN placeholders):</strong></p>
+    <a href="com.bme.beloli://reset-password#access_token=YOUR_ACCESS_TOKEN_HERE&refresh_token=YOUR_REFRESH_TOKEN_HERE&type=recovery" class="link">
+        Test Full Deep Link with Tokens
+    </a>
+
+    <br><br>
+
+    <div class="instructions">
+        <h4>🔧 Token Extraction Example:</h4>
+        <p><strong>From email URL:</strong> <code>https://gyvrgmpwaebbbcmvvhix.supabase.co/#access_token=eyJ...&refresh_token=abc...&type=recovery</code></p>
+        <p><strong>Extract:</strong></p>
+        <ul>
+            <li><strong>access_token:</strong> <code>eyJ...</code> (long JWT token)</li>
+            <li><strong>refresh_token:</strong> <code>abc...</code> (shorter token)</li>
+        </ul>
+    </div>
+
+    <script>
+        // Auto-update the test link when tokens are entered
+        function updateTestLink() {
+            const accessToken = document.getElementById('accessToken').value;
+            const refreshToken = document.getElementById('refreshToken').value;
+
+            if (accessToken && refreshToken) {
+                const testLink = `com.bme.beloli://reset-password#access_token=${accessToken}&refresh_token=${refreshToken}&type=recovery`;
+                document.getElementById('testLink').href = testLink;
+                document.getElementById('testLink').style.display = 'inline-block';
+            }
+        }
+    </script>
+
+    <h3>🔧 Manual Token Entry:</h3>
+    <p>Access Token: <input type="text" id="accessToken" size="50" placeholder="Paste access_token from email URL"></p>
+    <p>Refresh Token: <input type="text" id="refreshToken" size="30" placeholder="Paste refresh_token from email URL"></p>
+    <button onclick="updateTestLink()">Generate Test Link</button>
+
+    <br><br>
+    <a href="#" id="testLink" class="link" style="display:none;">Test with Entered Tokens</a>
+</body>
+</html>

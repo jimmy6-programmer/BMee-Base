@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535647486190",
+    "project_id": "bmee-5e206",
+    "storage_bucket": "bmee-5e206.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535647486190:android:fb8d0d26283de57be2b3ff",
+        "android_client_info": {
+          "package_name": "com.bme.beloli"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBaCeavE_Iu1lwD78XoW66qlYfbpVNuMQc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

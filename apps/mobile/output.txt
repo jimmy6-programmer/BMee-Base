@@ -1,0 +1,78 @@
+Launching lib\main.dart on Pixel 3a in debug mode...
+Running Gradle task 'assembleDebug'...                             22.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           5.9s
+D/FlutterJNI(17592): Beginning load of flutter...
+D/FlutterJNI(17592): flutter (null) was loaded normally!
+I/flutter (17592): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+D/com.llfbandit.app_links(17592): Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 cmp=com.example.beloli/.MainActivity (has extras) }
+Syncing files to device Pixel 3a...                             
+I/.example.belol(17592): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/.example.belol(17592): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/.example.belol(17592): hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/.example.belol(17592): hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/flutter (17592): supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
+I/flutter (17592): *** APP STARTUP COMPLETE - MyApp launched ***
+Syncing files to device Pixel 3a...                              2,037ms
+
+Flutter run key commands.
+r Hot reload. 
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on Pixel 3a is available at: http://127.0.0.1:60188/DXFaUYX2g_A=/
+The Flutter DevTools debugger and profiler on Pixel 3a is available at: http://127.0.0.1:9101?uri=http://127.0.0.1:60188/DXFaUYX2g_A=/
+I/Choreographer(17592): Skipped 876 frames!  The application may be doing too much work on its main thread.
+I/Choreographer(17592): Skipped 199 frames!  The application may be doing too much work on its main thread.
+D/ProfileInstaller(17592): Installing profile for com.example.beloli
+I/AdrenoGLES-0(17592): QUALCOMM build                   : 781e7d0, I46ff5fc46f
+I/AdrenoGLES-0(17592): Build Date                       : 12/01/20
+I/AdrenoGLES-0(17592): OpenGL ES Shader Compiler Version: EV031.31.04.01
+I/AdrenoGLES-0(17592): Local Branch                     : QPR1
+I/AdrenoGLES-0(17592): Remote Branch                    : 
+I/AdrenoGLES-0(17592): Remote Branch                    : 
+I/AdrenoGLES-0(17592): Reconstruct Branch               : 
+I/AdrenoGLES-0(17592): Build Config                     : C P 11.0.1 AArch64
+I/AdrenoGLES-0(17592): Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+I/Gralloc4(17592): mapper 4.x is not supported
+W/Gralloc3(17592): mapper 3.x is not supported
+I/AdrenoGLES-0(17592): PFP: 0x016ee190, ME: 0x00000000
+W/Gralloc4(17592): allocator 4.x is not supported
+W/Gralloc3(17592): allocator 3.x is not supported
+W/AdrenoUtils(17592): <ReadGpuID_from_sysfs:197>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+W/AdrenoUtils(17592): <ReadGpuID:221>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+D/InputMethodManager(17592): showSoftInput() view=io.flutter.embedding.android.FlutterView{4bbe85 VFE...... .F....ID 0,0-1080,2176 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure(17592): Flattened final assist data: 380 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor(17592): The input method toggled cursor monitoring on
+D/InsetsController(17592): show(ime(), fromIme=true)
+D/InputMethodManager(17592): showSoftInput() view=io.flutter.embedding.android.FlutterView{4bbe85 VFE...... .F...... 0,0-1080,2176 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+D/InputConnectionAdaptor(17592): The input method toggled cursor monitoring on
+I/AssistStructure(17592): Flattened final assist data: 380 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor(17592): The input method toggled cursor monitoring off
+D/InputConnectionAdaptor(17592): The input method toggled cursor monitoring on
+D/InsetsController(17592): show(ime(), fromIme=true)
+D/InsetsController(17592): show(ime(), fromIme=true)
+D/InputConnectionAdaptor(17592): The input method toggled cursor monitoring off
+I/flutter (17592): 🔍 servicesProvider: globalPromos=false serviceIds={}
+I/flutter (17592): 🃏 PROMOTION_CAROUSEL: initState complete, controller created
+I/flutter (17592): 🔍 ACTIVE_PROMOS: Querying with UTC now=2026-05-25T21:28:37.816905Z
+I/flutter (17592): Error fetching reviews: PostgrestException(message: "failed to parse select parameter (*,services(title),service_providers(business_name),auth.users(raw_user_meta_data))" (line 1, column 57), code: PGRST100, details: unexpected "u" expecting "sum", "avg", "count", "max" or "min", hint: null)
+I/flutter (17592): 🔍 ACTIVE_PROMOS: Raw response count=0
+I/flutter (17592): 🔍 ACTIVE_PROMOS: Total non-empty promoCode=0
+I/flutter (17592): 🃏 PROMOTION_CAROUSEL: Provider returned 0 promotions
+I/flutter (17592): 🃏 PROMOTION_CAROUSEL: Valid after filter: 0
+I/flutter (17592): userBookingsProvider: current user id = 333e1610-b2c4-4c05-9889-1fbe07c88c85
+I/flutter (17592): MyBookingsScreen: loading...
+I/flutter (17592): userBookingsProvider: query executed, received 5 bookings
+I/flutter (17592): userBookingsProvider: first booking = [{id: 495e17ba-7339-482b-b66d-84e7356dbd31, user_id: 333e1610-b2c4-4c05-9889-1fbe07c88c85, service_id: a6543fa5-03e1-4108-bbd2-042ca50dc9fb, booking_date: 2026-05-26, booking_time: 14:00:00, status: confirmed, notes: null, total_price: 53000.0, created_at: 2026-05-24T10:44:31.601445+00:00, updated_at: 2026-05-24T10:44:31.601445+00:00, provider_service_id: 885998e4-9fec-449e-a795-dafd0b9e022b, booked_price: 50000.0, applied_discount: 0.0, final_price: 53000.0, provider_name_snapshot: Menz Classy, service_name_snapshot: Knotless hair braiding, applied_discount_source: none, applied_promo_code: null}, {id: bdc8b736-a719-47b9-b8e7-769e0fe37163, user_id: 333e1610-b2c4-4c05-9889-1fbe07c88c85, service_id: dadf0b07-45c9-4a56-ad92-90b2c653b7ee, booking_date: 2026-05-26, booking_time: 09:00:00, status: confirmed, notes: null, total_price: 10000.0, created_at: 2026-05-24T10:46:12.458742+00:00, updated_at: 2026-05-24T10:46:12.458742+00:00, provider_service_id: fca87238-5ac1-4eda-b2f
+I/flutter (17592): MyBookingsScreen: data received, bookings length: 5
+I/flutter (17592): MyBookingsScreen: building list with 5 bookings
+I/flutter (17592): MyBookingsScreen: building card for index 0
+I/flutter (17592): MyBookingsScreen: building card for index 1
+I/flutter (17592): MyBookingsScreen: building card for index 2
+I/flutter (17592): MyBookingsScreen: building card for index 3
+I/flutter (17592): MyBookingsScreen: building card for index 4
+Lost connection to device.
