@@ -1,11 +1,16 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../shared/models/models.dart' as models;
 import '../../providers/auth_provider.dart' show authProvider;
+
+const MethodChannel _appBadgeChannel =
+    MethodChannel('com.bme.beloli/app_badge');
 
 class NotificationRealtimeService {
   static final NotificationRealtimeService _instance = NotificationRealtimeService._internal();
@@ -20,6 +25,21 @@ class NotificationRealtimeService {
   int _subscriptionGeneration = 0;
 
   Stream<List<models.Notification>> get stream => _controller.stream;
+
+  Future<void> _syncAppBadgeCount(List<models.Notification> notifications) async {
+    if (!Platform.isIOS) return;
+
+    final unreadCount = notifications.where((notification) => !notification.isRead).length;
+    try {
+      await _appBadgeChannel.invokeMethod<void>(
+        'setBadge',
+        {'count': unreadCount},
+      );
+      debugPrint('iOS app badge synchronized: $unreadCount unread notifications');
+    } catch (e) {
+      debugPrint('Failed to synchronize iOS app badge: $e');
+    }
+  }
 
   void subscribe(String userId) {
     // If already subscribed for the same user, just trigger a fresh fetch
@@ -83,6 +103,8 @@ class NotificationRealtimeService {
       final notifications = response
           .map((json) => models.Notification.fromJson(json))
           .toList();
+
+      await _syncAppBadgeCount(notifications);
 
       if (!_controller.isClosed) {
         _controller.add(notifications);
@@ -178,6 +200,8 @@ class NotificationRealtimeService {
           .map((json) => models.Notification.fromJson(json))
           .toList();
 
+      await _syncAppBadgeCount(notifications);
+
       if (!_controller.isClosed) {
         _controller.add(notifications);
       }
@@ -191,6 +215,12 @@ class NotificationRealtimeService {
   }
 
   void unsubscribe() {
+    // Clear the previous account's icon badge immediately on sign-out/account switch.
+    if (Platform.isIOS) {
+      unawaited(_appBadgeChannel.invokeMethod<void>('setBadge', {'count': 0}).catchError((error) {
+        debugPrint('Failed to clear iOS app badge: $error');
+      }));
+    }
     if (_channel != null) {
       _supabase.removeChannel(_channel!);
       _channel = null;
