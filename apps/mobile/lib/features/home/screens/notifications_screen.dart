@@ -16,6 +16,7 @@ class NotificationsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notificationsAsync = ref.watch(notificationsProvider);
+    final unreadCount = ref.watch(unreadNotificationsCountProvider).valueOrNull ?? 0;
 
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
@@ -33,6 +34,19 @@ class NotificationsScreen extends ConsumerWidget {
           "Notifications",
           style: AppFonts.poppins(fontWeight: FontWeight.w600),
         ),
+        actions: [
+          if (unreadCount > 0)
+            TextButton(
+              onPressed: () => markAllNotificationsAsRead(ref),
+              child: Text(
+                'Mark all read',
+                style: AppFonts.poppins(
+                  color: const Color(0xFF3B82F6),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+        ],
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_rounded),
           onPressed: () {
